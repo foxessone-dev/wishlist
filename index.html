@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Александра · Wishlist 28.08</title>
+<style>
+:root{--cream:#f7f2e9;--paper:#fffaf2;--sage:#7b8b70;--brown:#765c49;--dark:#3e4038;--line:#ddd4c6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Georgia,serif}
+header{min-height:70vh;display:grid;place-items:center;text-align:center;padding:50px 20px}
+.hero{max-width:720px}.date{font:12px Arial;letter-spacing:.25em;color:var(--sage)}
+h1{font-size:clamp(52px,10vw,90px);font-weight:400;color:var(--brown);margin:18px 0 8px}
+.sub{font-size:25px;font-style:italic;color:#65705c}.intro{line-height:1.7;color:#6d6a63;margin:20px auto;max-width:580px}
+.btn,.shop,.reserve,.filter{border-radius:22px;padding:11px 17px;border:1px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer;text-decoration:none}
+.btn{display:inline-block;margin-top:15px}.btn:hover,.filter.active,.filter:hover{background:var(--sage);border-color:var(--sage);color:white}
+main{max-width:1100px;margin:auto;padding:30px 20px 80px}.title{text-align:center}.title h2{font-size:42px;font-weight:400;color:var(--brown);margin-bottom:5px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:320px;display:flex;flex-direction:column;box-shadow:0 8px 25px #6d5a4310}
+.pic{height:140px;border-radius:16px;background:linear-gradient(135deg,#dfe5d8,#eadbca);display:grid;place-items:center;font-size:48px}
+.card h3{font-size:21px;font-weight:400;color:var(--brown);margin:14px 0 7px}.card p{font:14px Arial;color:#777;line-height:1.45;flex:1}.price{font:13px Arial;color:var(--sage);margin:10px 0}
+.actions{display:flex;gap:8px}.shop,.reserve{flex:1;font:12px Arial;text-align:center}.reserve{background:var(--sage);border-color:var(--sage);color:#fff}.reserved{background:#e1e5dc;border-color:#e1e5dc;color:#68705f}
+.note{max-width:700px;margin:40px auto 0;padding:22px;border-radius:20px;background:#edf0e8;text-align:center;color:#5e6757;line-height:1.6}
+footer{text-align:center;padding:30px;font:12px Arial;color:#8b8277}
+.modal{position:fixed;inset:0;background:#29271f88;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.show{display:flex}
+.box{max-width:410px;width:100%;background:var(--paper);border-radius:24px;padding:28px}.box h3{font-size:26px;font-weight:400;color:var(--brown);margin:0 0 8px}.box p{color:#777;line-height:1.5}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px}.modal-actions{display:flex;gap:8px;margin-top:14px}.modal-actions button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);cursor:pointer}.ok{background:var(--sage);color:white}
+</style></head>
+<body>
+<header><div class="hero"><div class="date">28 · 08 · 2026</div><h1>Александра</h1><div class="sub">мой маленький wishlist ♡</div>
+<p class="intro">Здесь собраны вещи, которым я буду особенно рада в свой день рождения. Если вы выбрали что-то из списка — забронируйте подарок, чтобы остальные гости знали, что он уже занят.</p>
+<a class="btn" href="#wishlist">посмотреть желания ↓</a></div></header>
+<main id="wishlist"><div class="title"><h2>Мои желания</h2><p>Выберите подарок, откройте магазин и забронируйте его.</p></div>
+<div class="filters"><button class="filter active" data-f="all">Все</button><button class="filter" data-f="beauty">Красота</button><button class="filter" data-f="home">Для дома</button><button class="filter" data-f="hobby">Хобби</button><button class="filter" data-f="dream">Мечты</button></div>
+<div class="grid" id="grid"></div><div class="note">🌿 Если подарок уже забронирован — выберите другой вариант. А если хочется подарить что-то своё, это тоже прекрасно.</div></main>
+<footer>С любовью · Александра · 28.08.26</footer>
+<div class="modal" id="modal"><div class="box"><h3>Забронировать подарок</h3><p id="mt"></p><input id="name" placeholder="Ваше имя (необязательно)"><div class="modal-actions"><button onclick="closeM()">Отмена</button><button class="ok" onclick="confirmR()">Забронировать</button></div></div></div>
+<script>
+const gifts=[
+{id:1,cat:'beauty',e:'🌸',n:'Любимый парфюм',d:'Аромат из моего списка желаний.',p:'до 4 000 ₽',u:'https://www.ozon.ru/'},
+{id:2,cat:'home',e:'🕯️',n:'Красивая свеча',d:'Что-нибудь уютное и эстетичное для дома.',p:'до 2 000 ₽',u:'https://www.wildberries.ru/'},
+{id:3,cat:'hobby',e:'🎮',n:'Аксессуар для игрового места',d:'Что-нибудь красивое и полезное.',p:'до 4 000 ₽',u:'https://www.ozon.ru/'},
+{id:4,cat:'dream',e:'🤎',n:'Маленькая мечта',d:'То, что давно хочется, но всё никак не купить.',p:'до 5 000 ₽',u:'https://www.wildberries.ru/'},
+{id:5,cat:'beauty',e:'🧴',n:'Уходовая косметика',d:'Можно выбрать что-нибудь из любимых средств.',p:'до 3 000 ₽',u:'https://www.ozon.ru/'},
+{id:6,cat:'home',e:'🍵',n:'Для уютных вечеров',d:'Кружка, чай, плед или другая приятная вещь.',p:'до 3 000 ₽',u:'https://www.wildberries.ru/'}
+];
+const SUPABASE_URL='https://cemrrctlanfcpxjwohrj.supabase.co';
+const SUPABASE_KEY='sb_publishable_41KKhP1-4pNoJ-iASqM4-w_K7yHceGL';
+let r={},sel=null;
+async function render(f='all'){
+  const res=await fetch(
+    SUPABASE_URL+'/rest/v1/wishlist_reservations?select=gift_id',
+    {
+      headers:{
+        'apikey':SUPABASE_KEY,
+        'Authorization':'Bearer '+SUPABASE_KEY
+      }
+    }
+  );
+
+  const data=await res.json();
+
+  r={};
+  data.forEach(x=>{
+    r[x.gift_id]=true;
+  });
+
+  grid.innerHTML='';
+
+  gifts
+    .filter(x=>f==='all'||x.cat===f)
+    .forEach(x=>{
+      let z=!!r[x.id];
+      let c=document.createElement('article');
+
+      c.className='card';
+
+      c.innerHTML=`
+        <div class="pic">${x.e}</div>
+        <h3>${x.n}</h3>
+        <p>${x.d}</p>
+        <div class="price">${x.p}</div>
+        <div class="actions">
+          <a class="shop" href="${x.u}" target="_blank">магазин ↗</a>
+          <button class="reserve ${z?'reserved':''}"
+            ${z?'disabled':''}
+            onclick="openM(${x.id})">
+            ${z?'✓ уже забронирован':'забронировать'}
+          </button>
+        </div>`;
+      
+      grid.appendChild(c);
+    });
+}
+function openM(id){if(r[id])return;sel=id;mt.textContent='«'+gifts.find(x=>x.id===id).n+'» будет отмечен как уже выбранный подарок.';name.value='';modal.classList.add('show')}
+function closeM(){modal.classList.remove('show');sel=null}
+async function confirmR(){
+  if(!sel)return;
+
+  const guestName=document.getElementById('name').value.trim()||'Гость';
+
+  const res=await fetch(
+    SUPABASE_URL+'/rest/v1/wishlist_reservations',
+    {
+      method:'POST',
+      headers:{
+        'apikey':SUPABASE_KEY,
+        'Authorization':'Bearer '+SUPABASE_KEY,
+        'Content-Type':'application/json',
+        'Prefer':'return=minimal'
+      },
+      body:JSON.stringify({
+        gift_id:sel,
+        guest_name:guestName
+      })
+    }
+  );
+
+  if(!res.ok){
+    alert('Не удалось забронировать подарок. Попробуйте ещё раз.');
+    return;
+  }
+
+  closeM();
+  await render(document.querySelector('.filter.active').dataset.f);
+}
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.f)});render();
+</script></body></html>
