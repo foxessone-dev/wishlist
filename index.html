@@ -36,12 +36,30 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px}.m
 <div class="modal" id="modal"><div class="box"><h3>Забронировать подарок</h3><p id="mt"></p><input id="name" placeholder="Ваше имя (необязательно)"><div class="modal-actions"><button onclick="closeM()">Отмена</button><button class="ok" onclick="confirmR()">Забронировать</button></div></div></div>
 <script>
 const gifts=[
-{id:1,cat:'beauty',e:'🌸',n:'Любимый парфюм',d:'Аромат из моего списка желаний.',p:'до 4 000 ₽',u:'https://www.ozon.ru/'},
-{id:2,cat:'home',e:'🕯️',n:'Красивая свеча',d:'Что-нибудь уютное и эстетичное для дома.',p:'до 2 000 ₽',u:'https://www.wildberries.ru/'},
-{id:3,cat:'hobby',e:'🎮',n:'Аксессуар для игрового места',d:'Что-нибудь красивое и полезное.',p:'до 4 000 ₽',u:'https://www.ozon.ru/'},
-{id:4,cat:'dream',e:'🤎',n:'Маленькая мечта',d:'То, что давно хочется, но всё никак не купить.',p:'до 5 000 ₽',u:'https://www.wildberries.ru/'},
-{id:5,cat:'beauty',e:'🧴',n:'Уходовая косметика',d:'Можно выбрать что-нибудь из любимых средств.',p:'до 3 000 ₽',u:'https://www.ozon.ru/'},
-{id:6,cat:'home',e:'🍵',n:'Для уютных вечеров',d:'Кружка, чай, плед или другая приятная вещь.',p:'до 3 000 ₽',u:'https://www.wildberries.ru/'}
+{id:1,cat:'art',e:'🎨',n:'Картина по номерам №1',d:'Картина по номерам из моего списка желаний.',p:'Подарок',u:'https://ozon.ru/t/zLkywzF'},
+{id:2,cat:'art',e:'🎨',n:'Картина по номерам №2',d:'Картина по номерам из моего списка желаний.',p:'Подарок',u:'https://ozon.ru/t/QWIGawt'},
+{id:3,cat:'art',e:'🎨',n:'Картина по номерам №3',d:'Картина по номерам из моего списка желаний.',p:'Подарок',u:'https://ozon.ru/t/4KlPFOI'},
+{id:4,cat:'art',e:'🎨',n:'Картина по номерам №4',d:'Картина по номерам из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/578936940/detail.aspx?size=792073334'},
+
+{id:5,cat:'clothes',e:'👗',n:'Одежда №1',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://ozon.ru/t/wEsfqG0'},
+{id:6,cat:'clothes',e:'👗',n:'Одежда №2',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/310950745/detail.aspx?size=470489893'},
+{id:7,cat:'clothes',e:'👗',n:'Одежда №3',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/256698427/detail.aspx?size=399883107'},
+{id:8,cat:'clothes',e:'👗',n:'Одежда №4',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/256627481/detail.aspx?size=399791600'},
+{id:9,cat:'clothes',e:'👗',n:'Одежда №5',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/367428582/detail.aspx?size=537962348'},
+{id:10,cat:'clothes',e:'👗',n:'Одежда №6',d:'Вещь из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/398347016/detail.aspx?size=575509928'},
+
+{id:11,cat:'home',e:'🏠',n:'Для дома №1',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/547953342/detail.aspx?size=754454361'},
+{id:12,cat:'home',e:'🏠',n:'Для дома №2',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/155896857/detail.aspx?size=260152665'},
+{id:13,cat:'home',e:'🏠',n:'Для дома №3',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/314873858/detail.aspx?size=475331276'},
+{id:14,cat:'home',e:'🏠',n:'Для дома №4',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/999601141/detail.aspx?size=1494643734'},
+{id:15,cat:'home',e:'🏠',n:'Для дома №5',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/227952215/detail.aspx?size=360563353'},
+{id:16,cat:'home',e:'🏠',n:'Для дома №6',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/502322691/detail.aspx?size=697925737'},
+{id:17,cat:'home',e:'🏠',n:'Для дома №7',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/274607739/detail.aspx?size=423485776'},
+{id:18,cat:'home',e:'🏠',n:'Для дома №8',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/142096381/detail.aspx?size=240390376'},
+{id:19,cat:'home',e:'🏠',n:'Для дома №9',d:'Что-нибудь уютное для дома.',p:'Подарок',u:'https://www.wildberries.ru/catalog/1113578892/detail.aspx?size=1648016535'},
+
+{id:20,cat:'food',e:'🍫',n:'Вкусный подарок №1',d:'Что-нибудь вкусное из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/471372402/detail.aspx?size=661242603'},
+{id:21,cat:'food',e:'🍫',n:'Вкусный подарок №2',d:'Что-нибудь вкусное из моего списка желаний.',p:'Подарок',u:'https://www.wildberries.ru/catalog/259329955/detail.aspx?size=403294711'}
 ];
 const SUPABASE_URL='https://cemrrctlanfcpxjwohrj.supabase.co';
 const SUPABASE_KEY='sb_publishable_41KKhP1-4pNoJ-iASqM4-w_K7yHceGL';
